@@ -653,26 +653,17 @@
   --chrome-blur:blur(20px) saturate(1.8);
   --chrome-panel:var(--popover);
 
-  /* ——— the pane: a card on the workspace ground ———
-     The fill is the paper ladder's; the pane adds what the ladder leaves to the
-     call site — a corner, an edge, the lens, and the gutter between panes.
-     --pane-solid is the fill composited once, for a reader who asked for no
-     transparency or a browser that cannot blur. --pane-ground is two lamps
-     under the threshold of reading as a gradient: a blur over a flat colour
-     does nothing a plain alpha would not. */
-  --pane-blur:var(--chrome-blur);
-  --pane-edge:var(--white-08);
-  --pane-round:var(--radius-xl);
-  --pane-fill:var(--sheet-1);
-  --pane-solid:color-mix(in srgb,var(--neutral-800) 50%,var(--background));
+  /* ——— the pane: flat, on one ground (Hanzo Dev's) ———
+     A pane is the ground itself: no corner, no gutter, no lens, no lamps. What
+     separates two panes is a hairline, --pane-edge, on the edge they share. */
+  --pane-blur:none;
+  --pane-edge:var(--border);
+  --pane-round:0px;
+  --pane-fill:var(--background);
+  --pane-solid:var(--background);
   --pane-floor:var(--background);
-  --pane-gap:var(--space-2);
-  --pane-ground:radial-gradient(80rem 40rem at 12% -10%,rgb(255 255 255 / .035),transparent 60%),radial-gradient(60rem 34rem at 92% 108%,var(--white-03),transparent 60%); /* @kind color */
-}
-
-/* A desk gets room to see the ground between panes. */
-@media (min-width:1024px){
-  :root{--pane-gap:var(--space-3)}
+  --pane-gap:0px;
+  --pane-ground:none; /* @kind color */
 }
 
 /* Light theme — the same three parts, redistributed.
@@ -712,20 +703,6 @@
   /* Light glass is the same idea from the other side: the fill goes white, the
      edge and the lamps go dark. */
   --chrome:rgb(255 255 255 / .72);
-  --pane-edge:rgb(0 0 0 / .08);
-  --pane-fill:var(--chrome);
-  --pane-solid:var(--background);
-  --pane-floor:var(--surface-card);
-  --pane-ground:radial-gradient(80rem 40rem at 12% -10%,rgb(0 0 0 / .03),transparent 60%),radial-gradient(60rem 34rem at 92% 108%,rgb(0 0 0 / .022),transparent 60%);
-}
-
-/* No transparency when asked for none, or where nothing can blur behind it:
-   a translucent fill with no blur is the page read through the words. */
-@media (prefers-reduced-transparency:reduce){
-  :root,:root.light{--pane-fill:var(--pane-solid);--pane-blur:none}
-}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  :root,:root.light{--pane-fill:var(--pane-solid)}
 }
 
 /* ── tokens/motion.css ─────────────────────────────────────── */
