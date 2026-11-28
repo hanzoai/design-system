@@ -1,4 +1,4 @@
-/* @hanzo/design/roles.css — the shared ROLE layer.
+/* @hanzo/design-system/roles.css — the shared ROLE layer.
  *
  * Hand-authored, and a pure consumer of the token layer: every colour, size,
  * distance and duration below is a var() off tokens/*.css, so the knobs a
@@ -9,7 +9,7 @@
  * A surface takes it deliberately:
  *
  *     @layer base, roles;
- *     @import '@hanzo/design/roles.css' layer(roles);
+ *     @import '@hanzo/design-system/roles.css' layer(roles);
  *
  * These are the roles no component owns. Anything with behaviour — a tab, a
  * disclosure, an input, a spinner — is an @hanzo/ui component and is not here;

@@ -3,14 +3,14 @@
 ## 1. Install
 
 ```bash
-pnpm add @hanzo/design
+pnpm add @hanzo/design-system
 ```
 
 ## 2. Import the tokens — once
 
 ```css
 /* app/globals.css, or the root of your styles */
-@import "@hanzo/design/styles.css";
+@import "@hanzo/design-system/styles.css";
 ```
 
 That one file pulls in, in order: fonts (Zen + Zen Mono), color, typography,
@@ -54,8 +54,8 @@ Each part ships as `.jsx` + `.d.ts` + a `.prompt.md` usage guide. They are
 self-contained (inline styles), so they need no framework:
 
 ```jsx
-import { Button } from "@hanzo/design/components/core/Button.jsx";
-import { HanzoLogo } from "@hanzo/design/components/core/HanzoLogo.jsx";
+import { Button } from "@hanzo/design-system/components/core/Button.jsx";
+import { HanzoLogo } from "@hanzo/design-system/components/core/HanzoLogo.jsx";
 
 <HanzoLogo />
 <Button pill>Get started</Button>

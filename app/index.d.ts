@@ -1,6 +1,6 @@
 // @generated
 /**
- * @hanzo/design/app: Hanzo Design as a standalone application component.
+ * @hanzo/design-system/app: Hanzo Design as a standalone application component.
  */
 export { Design, Design as Studio } from './design.js';
 export { nav, NEW, type Group } from './nav.js';

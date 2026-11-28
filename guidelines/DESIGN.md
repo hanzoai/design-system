@@ -27,13 +27,13 @@ and the dark-black palette.
 **There is one family**, and no licensed third-party face at all, which is the
 point: Zen is ours, so nothing here is a seat count or a domain licence.
 
-**An app writes nothing.** `@hanzo/design/styles.css` declares the `@font-face`
+**An app writes nothing.** `@hanzo/design-system/styles.css` declares the `@font-face`
 rules and serves the binaries out of this package, so importing the token layer
 is the whole integration. Do NOT hand-write an `@font-face`, do NOT reach for
 `next/font/google`, and do NOT add a per-app copy of the files.
 
 ```css
-@import "@hanzo/design/styles.css";   /* faces + tokens, one line */
+@import "@hanzo/design-system/styles.css";   /* faces + tokens, one line */
 ```
 
 Then name the role, never the face: `var(--font-sans)`, `var(--font-mono)`.

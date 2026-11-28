@@ -1,4 +1,4 @@
-// gen-tokens.mjs — the ONE source→TS bridge for @hanzo/design.
+// gen-tokens.mjs — the ONE source→TS bridge for @hanzo/design-system.
 // The hand-authored token CSS under tokens/*.css is the source of truth; this
 // script parses every `--name: value;` custom property out of it and emits a
 // typed TypeScript module (src/tokens.gen.ts). CSS and code therefore can never

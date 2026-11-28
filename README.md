@@ -2,13 +2,15 @@
 
 # Hanzo Design System
 
-[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/design&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/design&ref=main&action=edit) [![Deploy with Hanzo](https://hanzo.app/badges/deploy-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/design&ref=main&action=deploy)
+[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/design-system&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/design-system&ref=main&action=edit) [![Deploy with Hanzo](https://hanzo.app/badges/deploy-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/design-system&ref=main&action=deploy)
 
 **Monochrome. Dark by default. One hue rendered through an opacity ladder.**
 
 The single source of truth for how every Hanzo surface looks — tokens, components, brand assets, and the guidelines that hold them together.
 
-`@hanzo/design`
+`@hanzo/design-system`
+
+> **Renamed in `0.6.0`:** This repository and npm package moved from `github.com/hanzoai/design` (`@hanzo/design`) to **`github.com/hanzoai/design-system`** (**`@hanzo/design-system`**). Existing `@hanzo/design@0.5.45` remains published on npm for downstream migration. `github.com/hanzoai/design` is now the Hanzo Design AI-native visual editor.
 
 </div>
 
@@ -33,7 +35,7 @@ One import pulls in the whole token layer — fonts, colour, type, spacing, radi
 elevation, motion, **z**, base:
 
 ```css
-@import "@hanzo/design/styles.css";
+@import "@hanzo/design-system/styles.css";
 ```
 
 Import the **whole** file. Cherry-picking `tokens/*.css` is how surfaces ended up
@@ -48,7 +50,7 @@ stylesheet and the code API update together. This is the one place to drive Hanz
 look & feel programmatically (the `@hanzogui/shell` theme, Tamagui, any TS surface):
 
 ```ts
-import { colors, spacing, radius, zIndex, cssVar } from '@hanzo/design'
+import { colors, spacing, radius, zIndex, cssVar } from '@hanzo/design-system'
 
 spacing['space-4']    // "1rem"
 radius['radius-full'] // "9999px"
@@ -74,8 +76,8 @@ authored here — they carry runtime knobs and element behaviour a flat token ca
 Everything below is expressed as CSS custom properties, so code copies over 1:1 — the semantic names match `hanzo.ai`'s variables exactly.
 
 ```jsx
-import { Button } from "@hanzo/design/components/core/Button.jsx";
-import { HanzoLogo } from "@hanzo/design/components/core/HanzoLogo.jsx";
+import { Button } from "@hanzo/design-system/components/core/Button.jsx";
+import { HanzoLogo } from "@hanzo/design-system/components/core/HanzoLogo.jsx";
 
 <Button pill>Try Hanzo</Button>
 ```
@@ -144,14 +146,14 @@ One import, after Tailwind's:
 
 ```css
 @import "tailwindcss";
-@import "@hanzo/design/tailwind.css";
+@import "@hanzo/design-system/tailwind.css";
 ```
 
 That carries the tokens **and** maps them onto Tailwind's namespace, so
 `bg-background`, `text-muted-foreground` and `border-border` resolve to the
 system's values. There is no `@theme` block to hand-write and keep in sync.
 
-Not using Tailwind? `@import "@hanzo/design/styles.css"` is the same tokens
+Not using Tailwind? `@import "@hanzo/design-system/styles.css"` is the same tokens
 without the bridge.
 
 ### Two rules, and the build enforces both

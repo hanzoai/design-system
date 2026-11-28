@@ -215,7 +215,7 @@
   /* The type knob. 1 is the published scale; every rung below multiplies by
      it, so a surface or a person retunes the WHOLE ramp by setting one
      number and no rung can drift out of relation with the others.
-     @hanzo/design's `vars({type})` emits exactly this name. */
+     @hanzo/design-system's `vars({type})` emits exactly this name. */
   --type-scale:1;
 
   /* The CONTRAST knob — how far apart the rungs sit, where --type-scale is how
@@ -343,7 +343,7 @@
   /* The density knob. 1 is the published spacing; every --space-* rung below
      multiplies by it, and --grid-gap-* reference those rungs rather than
      restating them, so gaps, padding and section rhythm move together.
-     @hanzo/design's `vars({density})` emits exactly this name. */
+     @hanzo/design-system's `vars({density})` emits exactly this name. */
   --density:1;
 
   --space-0:0;

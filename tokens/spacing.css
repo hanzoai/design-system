@@ -5,7 +5,7 @@
   /* The density knob. 1 is the published spacing; every --space-* rung below
      multiplies by it, and --grid-gap-* reference those rungs rather than
      restating them, so gaps, padding and section rhythm move together.
-     @hanzo/design's `vars({density})` emits exactly this name. */
+     @hanzo/design-system's `vars({density})` emits exactly this name. */
   --density:1;
 
   --space-0:0;

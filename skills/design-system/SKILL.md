@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: "Use whenever you generate, edit, or review a Hanzo user interface — a page, component, screen, email, or any code change touching colour, type, spacing, elevation, motion, or stacking order. Use it when PLANNING UI work too, so the plan names tokens rather than values. Teaches the Hanzo token layer (@hanzo/design, derived from @hanzo/brand plus @hanzo/logo) and runs the linter that proves generated code actually reaches it. Triggers — build a page, add a component, style, theme, dark mode, colour, hex, palette, font size, spacing, padding, z-index, modal, dropdown, toast, button, card, dialog, icon, make it look Hanzo, brand, design review."
+description: "Use whenever you generate, edit, or review a Hanzo user interface — a page, component, screen, email, or any code change touching colour, type, spacing, elevation, motion, or stacking order. Use it when PLANNING UI work too, so the plan names tokens rather than values. Teaches the Hanzo token layer (@hanzo/design-system, derived from @hanzo/brand plus @hanzo/logo) and runs the linter that proves generated code actually reaches it. Triggers — build a page, add a component, style, theme, dark mode, colour, hex, palette, font size, spacing, padding, z-index, modal, dropdown, toast, button, card, dialog, icon, make it look Hanzo, brand, design review."
 license: MIT OR Apache-2.0
 ---
 
@@ -17,25 +17,26 @@ One atom, and everything else follows from it:
 @hanzo/logo    (the mark itself, as SVG + React)
         │  derive
         ▼
-@hanzo/design  (tokens/*.css — 221 CSS custom properties, the ONLY vocabulary)
+@hanzo/design-system  (tokens/*.css — 221 CSS custom properties, the ONLY vocabulary)
         │  consume
         ▼
 your component
 ```
 
-A component reads `@hanzo/design`. It does **not** reach past it to `@hanzo/brand`,
+A component reads `@hanzo/design-system`. It does **not** reach past it to `@hanzo/brand`,
 to `@hanzo/logo`'s raw SVG, or to a literal value. If a component needs something
 the token layer does not express, the fix is a **new token**, not a local
 constant — otherwise the next surface invents a second one and the two drift.
 (That is how one product ended up with 25 different z-index values.)
 
-The package is **`@hanzo/design`**. `@hanzoai/design` does not exist on npm; an
-import of it resolves to nothing, and an unresolved token layer paints nothing.
+The package is **`@hanzo/design-system`** (legacy alias `@hanzo/design` at 0.5.x).
+`@hanzoai/design` / `@hanzoai/design-system` do not exist on npm; an import of
+either resolves to nothing, and an unresolved token layer paints nothing.
 
 ## Start here
 
 ```css
-@import "@hanzo/design/styles.css";   /* every token, as a CSS custom property */
+@import "@hanzo/design-system/styles.css";   /* every token, as a CSS custom property */
 ```
 
 Then reach for a **name**, never a value:
@@ -62,7 +63,7 @@ eyebrow says so with `--type-eyebrow`.
 
 ## Read before you write
 
-Load these from the installed package (`node_modules/@hanzo/design/`) or the repo:
+Load these from the installed package (`node_modules/@hanzo/design-system/`) or the repo:
 
 | File | When |
 |---|---|
@@ -93,7 +94,7 @@ It checks eight things, each of which has shipped to production at least once:
 6. `inline-style` — any `style={…}` object; say it as @hanzo/gui props or an @hanzo/ui
    component, and a value they cannot say is fixed in the package that owns it
 7. `icon-set` — an icon library that is not lucide
-8. `wrong-package` — `@hanzoai/design`, which resolves to nothing
+8. `wrong-package` — `@hanzoai/design` or `@hanzoai/design-system`, which resolve to nothing
 
 Fix every finding, then re-run until clean. **Do not** silence a rule, and do not
 report the work as done on a red gate. If a rule is genuinely wrong for a case,
