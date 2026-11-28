@@ -1,6 +1,6 @@
 // @generated
 /**
- * @hanzo/design/app: Hanzo Design as a standalone application component.
+ * @hanzo/design-system/app: Hanzo Design as a standalone application component.
  *
  * Separated from @hanzo/studio (which houses DirectorStudio film/video, 3D mesh
  * workflows, and FlowStudio node graphs).

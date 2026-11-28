@@ -1,9 +1,13 @@
-# @hanzo/design
+# @hanzo/design-system
 
 The Hanzo design system: tokens, components, guidelines and the prompts that
-teach it to a model. Published as `@hanzo/design` on npm. Consumed by every
-surface that renders Hanzo — and by studio.hanzo.ai, which reads it to condition
-what it generates.
+teach it to a model. Published as `@hanzo/design-system` on npm (renamed from
+`@hanzo/design` at `0.6.0`; repo moved `github.com/hanzoai/design` →
+`github.com/hanzoai/design-system`). Existing `@hanzo/design@0.5.45` stays
+published on npm so downstream consumers can migrate cleanly;
+`github.com/hanzoai/design` is now the Hanzo Design AI-native visual editor.
+Consumed by every surface that renders Hanzo — and by studio.hanzo.ai, which
+reads it to condition what it generates.
 
 ## Canon
 
@@ -11,7 +15,7 @@ The derivation runs one way and never back:
 
     @hanzo/logo   the mark geometry (MARK_PATHS)
       -> @hanzo/brand   who a host is, and which mark it gets
-        -> @hanzo/design  how anything built for that brand should look
+        -> @hanzo/design-system  how anything built for that brand should look
 
 `tokens/*.css` is the source of truth. Ten files — colors (copied from
 `@hanzo/tokens`), typography, spacing, grid, radius, elevation, motion, z, fonts,
@@ -43,7 +47,7 @@ two that happen to agree.
 
 ## How this ships
 
-    bump `version` in package.json, merge to main on github.com/hanzoai/design
+    bump `version` in package.json, merge to main on github.com/hanzoai/design-system
       -> .github/workflows/publish.yml on a cluster runner (linux-amd64)
          version ahead of npm's latest? pnpm build, git diff the generated
          files, pnpm pack, read NPM_TOKEN from KMS, npm publish the tarball
@@ -241,7 +245,7 @@ composition over them — data and layout, no design decisions:
 
 | layer | package | owns |
 |---|---|---|
-| values | **@hanzo/design** | tokens, the type ramp, the space ramp, the paper ladder |
+| values | **@hanzo/design-system** | tokens, the type ramp, the space ramp, the paper ladder |
 | structure | **@hanzo/gui** | the primitives everything is built from |
 | chrome | **@hanzogui/shell** | header, search, product nav, launcher, footer |
 | components | **@hanzo/ui** | everything assembled from the three above — and the ONE `createGui` table (`@hanzo/ui/gui-config`) that binds the ramp to gui's `$n` |

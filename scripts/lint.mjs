@@ -251,7 +251,7 @@ function lintUnresolved(rel, src) {
     if (close === ',') continue // an explicit fallback is a deliberate choice
     flag(rel, lineOf(src, m.index), 'unresolved-token',
       `var(--${name}) — nothing declares it`,
-      'use a token from @hanzo/design or declare it locally')
+      'use a token from @hanzo/design-system or declare it locally')
   }
 }
 
@@ -351,9 +351,11 @@ function lintFile(abs, root) {
     flag(rel, lineOf(src, m.index), 'icon-set', m[1], 'lucide-react, one set, no other')
 
   // 8. the import that makes all of the above resolvable.
-  for (const m of src.matchAll(/['"]@hanzoai\/design/g))
-    flag(rel, lineOf(src, m.index), 'wrong-package', '@hanzoai/design',
-      'the package is @hanzo/design — @hanzoai/design is a 404 and resolves nothing')
+  //    Accepts both @hanzo/design-system (canonical) and @hanzo/design (legacy)
+  //    during transition; rejects the non-existent @hanzoai/design* scope.
+  for (const m of src.matchAll(/['"]@hanzoai\/design(?:-system)?/g))
+    flag(rel, lineOf(src, m.index), 'wrong-package', m[0].slice(1),
+      'the package is @hanzo/design-system (or legacy @hanzo/design) — @hanzoai/design* is a 404 and resolves nothing')
 
   // ── the four layers ────────────────────────────────────────────────────
   // Rules 1-8 catch a surface writing a VALUE it should have named. These four
@@ -362,7 +364,7 @@ function lintFile(abs, root) {
   // colour. The estate has exactly four layers and every surface is meant to
   // be pure composition over them:
   //
-  //     values     -> @hanzo/design     tokens, the ramp, the ladder
+  //     values     -> @hanzo/design-system  tokens, the ramp, the ladder
   //     structure  -> @hanzo/gui        the primitives things are built from
   //     chrome     -> @hanzogui/shell   header, search, nav, launcher, footer
   //     components -> @hanzo/ui         everything assembled from the above
@@ -395,14 +397,14 @@ function lintFile(abs, root) {
   for (const m of src.matchAll(isStyle ? /(?:^|[\s;{])--([A-Za-z0-9-]+)\s*:/g : /['"]--([A-Za-z0-9-]+)['"]\s*:/g))
     if (TOKENS.has(m[1]))
       flag(rel, lineOf(src, m.index), 'redeclared-token', `--${m[1]}`,
-        'the name is @hanzo/design\'s — read it with var(), or pick a name of your own')
+        'the name is @hanzo/design-system\'s — read it with var(), or pick a name of your own')
 
   // 11. a SECOND sheet of the same tokens. Two publishers is how a ramp drifts:
   //     the loser is silent, and which one loses depends on import order.
   for (const m of src.matchAll(
     /from\s+['"]([^'"]*(?:@hanzo\/brand\/styles|@hanzogui\/themes|tailwindcss\/theme|cdn\.tailwindcss\.com|fonts\.googleapis)[^'"]*)['"]|import\s+['"]([^'"]*(?:@hanzo\/brand\/styles|cdn\.tailwindcss\.com|fonts\.googleapis)[^'"]*)['"]/g))
     flag(rel, lineOf(src, m.index), 'second-publisher', m[1] ?? m[2],
-      '@hanzo/design is the token layer; @hanzo/ui/theme.css or /glass.css carries the material')
+      '@hanzo/design-system is the token layer; @hanzo/ui/theme.css or /glass.css carries the material')
 
   // 12. the chrome is the shell's. A header, a search control, a product menu,
   //     an org switcher, an app launcher and a footer are ONE set of controls

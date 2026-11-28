@@ -1,4 +1,4 @@
-# Checks every pull request, and publishes @hanzo/design to npm when a push to
+# Checks every pull request, and publishes @hanzo/design-system to npm when a push to
 # main names a version npm does not serve yet — the path hanzoai/i18n and
 # hanzoai/gui use.
 #
@@ -79,7 +79,7 @@ jobs:
         run: |
           set -euo pipefail
           pnpm pack --pack-destination "$RUNNER_TEMP"
-          tgz=$(ls "$RUNNER_TEMP"/hanzo-design-*.tgz)
+          tgz=$(ls "$RUNNER_TEMP"/hanzo-design-system-*.tgz)
           # grep reads the whole list: -q would close the pipe early and fail tar
           tar -tzf "$tgz" | grep -x 'package/dist/index.js' > /dev/null
           echo "tgz=$tgz" >> "$GITHUB_OUTPUT"

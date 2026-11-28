@@ -1,4 +1,4 @@
-// @hanzo/design — the ONE programmatic control plane for Hanzo's look & feel.
+// @hanzo/design-system — the ONE programmatic control plane for Hanzo's look & feel.
 //
 // The look/feel is authored ONCE as CSS custom properties in tokens/*.css
 // (monochrome, dark-default — "one hue through an opacity ladder"). This module
@@ -6,8 +6,8 @@
 // never drift. Change a token in the CSS → the stylesheet AND every code
 // consumer (the @hanzogui/shell theme, Tamagui, any TS surface) update together.
 //
-//   import '@hanzo/design/styles.css'                 // the CSS layer (unchanged)
-//   import { colors, spacing, radius, cssVar } from '@hanzo/design'  // the code layer
+//   import '@hanzo/design-system/styles.css'                 // the CSS layer (unchanged)
+//   import { colors, spacing, radius, cssVar } from '@hanzo/design-system'  // the code layer
 //
 export * from './tokens.gen.js'
 export * from './brand.js'
@@ -47,7 +47,7 @@ export function tokenValue(name: CssVarName): string | undefined {
 /**
  * Inject the design-system stylesheet from code (idempotent) for surfaces that
  * cannot use a bundler CSS import (e.g. a runtime-mounted island). Prefer the
- * static `import '@hanzo/design/styles.css'` where a bundler is available.
+ * static `import '@hanzo/design-system/styles.css'` where a bundler is available.
  * No-op outside the browser.
  *
  * `href` is REQUIRED: this used to default to esm.sh, which silently made a

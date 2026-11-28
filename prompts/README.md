@@ -25,7 +25,7 @@ place.
 Everything here assumes one import gives you the tokens:
 
 ```css
-@import "@hanzo/design/styles.css";
+@import "@hanzo/design-system/styles.css";
 ```
 
 So every rule below can be obeyed with a CSS variable, never a hardcoded hex.
